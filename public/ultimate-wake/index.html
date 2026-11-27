@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ultimate Wake | Website preview</title>
+<link rel="icon" href="assets/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--fg:#0A1014;--muted:#4D5D66;--line:#D3E0E6;--sky:#00AEFF;--foam:#EEF6F9;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Archivo,system-ui,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding-block:40px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{display:grid;gap:18px;margin-bottom:36px}
+header img{height:34px;width:auto}
+h1{margin:0;font-stretch:125%;font-style:italic;font-weight:800;text-transform:uppercase;line-height:.95;font-size:clamp(2rem,5vw,3.4rem);text-wrap:balance}
+header p{margin:0;color:var(--muted);max-width:62ch;font-size:1.08rem}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{border:1px solid var(--line);display:grid;grid-template-rows:auto 1fr;text-decoration:none;color:inherit;background:var(--bg);transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--sky);transform:translateY(-3px)}
+.card img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-bottom:1px solid var(--line)}
+.card div{padding:20px 22px 24px;display:grid;gap:8px;align-content:start}
+.tag{font-size:.75rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#0079B3}
+h2{margin:0;font-stretch:118%;font-style:italic;font-weight:800;font-size:1.4rem;text-transform:uppercase}
+.card p{margin:0;color:var(--muted);font-size:.96rem}
+.open{font-weight:800;font-style:italic;text-transform:uppercase;font-size:.88rem;margin-top:6px}
+.open::after{content:" →"}
+.note{margin-top:32px;background:var(--foam);padding:18px 22px;color:var(--muted);font-size:.95rem}
+.note b{color:var(--fg)}
+@media (max-width:860px){.cards{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="assets/logo.png" alt="Ultimate Wake" width="182" height="34">
+    <h1>Website preview: three directions</h1>
+    <p>Three homepage designs for the new Ultimate Wake website. Open each one on your computer and your phone, and tell us which direction you prefer, or what you'd mix between them.</p>
+  </header>
+  <div class="cards">
+    <a class="card" href="a.html"><img src="assets/thumb-a.jpg" alt="Design A preview">
+      <div><span class="tag">Design A</span><h2>Refined</h2><p>Clean and bright, built directly from the logo. Your current content, organised around a session builder that shows the price as you choose.</p><span class="open">View design A</span></div></a>
+    <a class="card" href="b.html"><img src="assets/thumb-b.jpg" alt="Design B preview">
+      <div><span class="tag">Design B</span><h2>After dark</h2><p>Dark and photo-led, using your golden-hour shots of the skyline. Same content, with tap-to-book price cards.</p><span class="open">View design B</span></div></a>
+    <a class="card" href="c.html"><img src="assets/thumb-c.jpg" alt="Design C preview">
+      <div><span class="tag">Design C</span><h2>Your crew</h2><p>A new angle with new wording: one private boat for up to six friends. A planner at the top shows the price per person.</p><span class="open">View design C</span></div></a>
+  </div>
+  <p class="note"><b>Please note:</b> this is a preview. Prices are from your current website. Booking buttons open WhatsApp for now and will connect to your booking platform on the live site. Boat details and photos will be updated with your input.</p>
+</div>
+</body>
+</html>

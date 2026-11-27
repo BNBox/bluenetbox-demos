@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ultimate Wake | Wakesurfing and wakeboarding in Dubai</title>
+<meta name="description" content="Wakesurfing and wakeboarding in Dubai from Dubai Harbour and Jumeirah 1. Latest model Axis boats, professional coaches, all equipment included, up to 6 people for one price. Open 6 AM to 6 PM.">
+<link rel="icon" href="assets/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+<style>
+/* Approach A, "Refined": the logo's system applied strictly. White ground, black type, one sky-blue slash per section. Existing content only. */
+:root{
+  --ink:#000; --sky:#00AEFF; --deep:#04222E; --foam:#EEF6F9; --white:#fff; --slate:#45555E; --line:#D6E3E9;
+  --k:.7265; --kv:1.3764;            /* tan / cot of the logo's 36deg slash */
+  --wrap:1200px; --gut:clamp(16px,4vw,48px);
+  --f:Archivo,system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font-family:var(--f);font-size:17px;line-height:1.55;color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote{margin:0}
+ul,ol{padding:0;list-style:none}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-left:max(var(--gut),env(safe-area-inset-left,0px));padding-right:max(var(--gut),env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(64px,9vw,128px)}
+.display{font-stretch:125%;font-style:italic;font-weight:800;text-transform:uppercase;line-height:.94;letter-spacing:-.015em;text-wrap:balance}
+h2.display{font-size:clamp(2rem,5vw,4rem)}
+h3.display{font-size:clamp(1.4rem,2.4vw,2rem);line-height:1}
+
+/* One section-head pattern used everywhere: the slash, the heading, an optional lede. */
+.head{display:grid;gap:18px;margin-bottom:clamp(32px,5vw,60px);justify-items:start}
+.head::before{content:"";width:64px;height:16px;background:var(--sky);transform:skewX(-36deg);margin-left:6px}
+.lede{font-size:clamp(1.05rem,1.4vw,1.2rem);color:var(--slate);max-width:58ch}
+.on-dark .lede{color:#B8CDD6}
+
+.cut{--c:48px;clip-path:polygon(var(--c) 0,100% 0,100% calc(100% - var(--c)*var(--kv)),calc(100% - var(--c)) 100%,0 100%,0 calc(var(--c)*var(--kv)));max-width:100%}
+.cut img{width:100%;height:100%;object-fit:cover}
+
+/* The only button: the logo's parallelogram. "Book now" everywhere, as on both existing sites. */
+.btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 36px;font-stretch:112%;font-style:italic;font-weight:800;font-size:1rem;text-transform:uppercase;letter-spacing:.02em;text-decoration:none;color:var(--ink);white-space:nowrap}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--sky);transform:skewX(-36deg);transition:transform .18s}
+.btn:hover::before{transform:skewX(-36deg) scaleX(1.06)}
+.btn.dark{color:var(--white)}.btn.dark::before{background:var(--ink)}
+.link{font-weight:700;text-decoration:underline;text-decoration-color:var(--sky);text-decoration-thickness:3px;text-underline-offset:5px}
+
+.nav{position:sticky;top:0;z-index:50;background:var(--white);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:32px;height:72px}
+.nav img{height:34px;width:auto}
+.nav ul{display:flex;gap:28px;margin-left:auto;font-weight:600;font-size:.95rem}
+.nav ul a{text-decoration:none}.nav ul a:hover{text-decoration:underline;text-decoration-color:var(--sky);text-decoration-thickness:3px;text-underline-offset:6px}
+.nav .btn{height:42px;padding:0 26px;font-size:.88rem}
+
+/* Hero: the logo's composition. Black type on white, blue slash, then the water. */
+.hero{--hh:clamp(520px,min(calc(100vh - 72px),54vw),780px);--edge:70%;position:relative;height:var(--hh);overflow:hidden;background:var(--deep)}
+.hero-photo{position:absolute;inset:0 0 0 30%}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:60% 55%}
+.hero-slash,.hero-panel{position:absolute;inset:0}
+.hero-slash{background:var(--sky);clip-path:polygon(var(--edge) 0,calc(var(--edge) + 80px) 0,calc(var(--edge) + 80px - var(--hh)*var(--k)) 100%,calc(var(--edge) - var(--hh)*var(--k)) 100%);animation:slide 1s .12s cubic-bezier(.2,.7,.2,1) both}
+.hero-panel{background:var(--white);clip-path:polygon(0 0,var(--edge) 0,calc(var(--edge) - var(--hh)*var(--k)) 100%,0 100%);animation:slide .9s cubic-bezier(.2,.7,.2,1) both}
+.hero-copy{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;gap:24px;padding-bottom:calc(var(--hh)*.08)}
+.hero .kicker{font-weight:700;color:var(--slate);letter-spacing:.06em;text-transform:uppercase;font-size:.85rem}
+.hero h1{font-size:clamp(2.6rem,4.6vw,4.6rem);max-width:8ch}
+.hero p{max-width:32ch;font-size:clamp(1.05rem,1.4vw,1.2rem);color:var(--slate)}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:26px;padding-left:14px}
+@keyframes slide{from{transform:translateX(-105%)}to{transform:none}}
+
+.facts{background:var(--ink);color:var(--white)}
+.facts ul{display:grid;grid-template-columns:repeat(4,1fr)}
+.facts li{padding-block:24px;padding-right:20px;display:grid;gap:2px}
+.facts li+li{padding-left:24px;border-left:1px solid #2a2a2a}
+.facts b{font-stretch:118%;font-style:italic;font-weight:800;font-size:1.2rem;color:var(--sky)}
+.facts span{font-size:.92rem;color:#C9D3D8}
+
+/* Activities */
+.rides{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px)}
+.ride{display:grid;gap:20px;align-content:start;min-width:0}
+.ride:nth-child(2){margin-top:clamp(0px,7vw,96px)}
+.ride .cut{aspect-ratio:4/5}
+.ride p{color:var(--slate);max-width:48ch}
+.compare{margin-top:clamp(48px,6vw,80px);overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:540px;font-variant-numeric:tabular-nums}
+caption{text-align:left;font-weight:700;margin-bottom:12px}
+th,td{padding:14px 16px 14px 0;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-size:.9rem;color:var(--slate);font-weight:600}
+tbody th{font-weight:700}
+
+.places{background:var(--deep);color:var(--white)}
+.place{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.place+.place{margin-top:clamp(56px,8vw,104px)}
+.place:nth-of-type(even) .cut{order:2}
+.place .cut{aspect-ratio:3/2;--c:64px}
+.place-body{display:grid;gap:16px;justify-items:start;min-width:0}
+.place-body p{color:#B8CDD6;max-width:44ch}
+.place-body address{font-style:normal;font-weight:600;line-height:1.45}
+.place-body small{display:block;font-weight:400;font-size:.92rem;color:#B8CDD6;margin-top:4px}
+
+/* Prices and booking */
+.build{background:var(--foam)}
+.builder{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,4vw,56px);align-items:start}
+.builder>div{min-width:0}
+fieldset{border:0;padding:0;margin:0 0 28px;min-width:0}
+legend,.lab{padding:0;font-weight:700;margin-bottom:12px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.chips span{display:block;padding:11px 18px;background:var(--white);border:2px solid var(--line);font-weight:600;font-size:.96rem}
+.chips input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--white)}
+.chips input:focus-visible+span{outline:3px solid var(--sky);outline-offset:3px}
+.when{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.when input,.when select{width:100%;height:50px;padding:0 14px;font:inherit;font-weight:600;background:var(--white);border:2px solid var(--line);border-radius:0;color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--ink);height:32px}
+.riders{display:flex;align-items:baseline;justify-content:space-between}
+.riders output{font-stretch:118%;font-style:italic;font-weight:800;font-size:1.5rem}
+.ticket{position:sticky;top:96px;background:var(--ink);color:var(--white);padding:34px 32px 38px;--c:40px;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--c)*var(--kv)),calc(100% - var(--c)) 100%,0 100%)}
+.ticket .rate{display:inline-block;padding:4px 14px;background:var(--sky);color:var(--ink);font-weight:800;font-style:italic;font-size:.88rem;transform:skewX(-12deg)}
+.ticket .price{font-stretch:125%;font-style:italic;font-weight:800;font-size:clamp(2.8rem,5vw,4.2rem);line-height:1;margin:18px 0 6px}
+.ticket .price small{font-size:.38em;margin-right:8px;color:var(--sky)}
+.ticket .each{font-size:1.05rem;font-weight:600}
+.ticket ul{margin:20px 0 22px;padding-top:18px;border-top:1px solid #2a2a2a;display:grid;gap:6px;font-size:.95rem;color:#C9D3D8}
+.ticket .note{min-height:1.5em;margin-bottom:16px;font-size:.92rem;color:#FFD27A}
+.ticket .btn{width:calc(100% - 40px);margin-left:20px}
+.ticket .fine{margin-top:18px;font-size:.82rem;color:#9FB0B8}
+.rates{margin-top:clamp(48px,6vw,80px);overflow-x:auto}
+.rates td{font-weight:800}
+.rates td:last-child{font-weight:400;color:var(--slate)}
+.hours{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:14px;font-size:.92rem;color:var(--slate)}
+.hours b{color:var(--ink)}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,3vw,40px);counter-reset:s}
+.steps li{counter-increment:s;display:grid;gap:10px;align-content:start;padding-top:20px;border-top:4px solid var(--ink)}
+.steps li::before{content:counter(s);font-stretch:125%;font-style:italic;font-weight:800;font-size:3.2rem;line-height:.9;color:var(--sky)}
+.steps b{font-size:1.12rem}.steps p{color:var(--slate);font-size:.97rem}
+
+.boat{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(28px,5vw,72px);align-items:center}
+.boat .cut{aspect-ratio:3/2;--c:64px}
+.boat-body{display:grid;gap:20px;min-width:0}
+.boat-body p{color:var(--slate);max-width:48ch}
+.ticks{display:grid;gap:10px;font-weight:600}
+.ticks li{display:flex;gap:14px;align-items:center}
+.ticks li::before{content:"";flex:none;width:20px;height:12px;background:var(--sky);transform:skewX(-36deg)}
+
+.reviews{background:var(--foam)}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,48px)}
+.quotes blockquote{display:grid;gap:14px;align-content:start;padding-top:20px;border-top:4px solid var(--ink)}
+.quotes h3{font-stretch:112%;font-style:italic;font-weight:800;font-size:1.3rem;line-height:1.15}
+.quotes p{color:var(--slate)}
+.quotes footer{font-weight:700}
+
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(var(--gut),env(safe-area-inset-left,0px)) 18px;scrollbar-width:thin}
+.strip img{height:clamp(280px,40vw,480px);width:auto;flex:none;scroll-snap-align:center}
+
+.faq{display:grid;grid-template-columns:1fr 1.6fr;gap:clamp(28px,5vw,72px)}
+.faq>div{min-width:0}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:4px solid var(--ink)}
+summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;font-weight:700;font-size:1.08rem;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:6px;top:26px;width:20px;height:12px;background:var(--sky);transform:skewX(-36deg);transition:transform .2s}
+details[open] summary::after{transform:skewX(36deg)}
+details p{padding:0 0 22px;color:var(--slate);max-width:62ch}
+
+.close{background:var(--ink);color:var(--white);position:relative;overflow:hidden}
+.close::before{content:"";position:absolute;top:0;bottom:0;right:-6%;width:30%;background:var(--sky);transform:skewX(-36deg);transform-origin:bottom}
+.close .wrap{position:relative}
+.close h2{font-size:clamp(2.4rem,7vw,5.8rem);max-width:10ch}
+.close-row{display:flex;flex-wrap:wrap;gap:20px 34px;align-items:center;margin-top:36px;padding-left:14px}
+.close-row a:not(.btn){font-weight:700;font-size:1.1rem;text-decoration:none}
+.foot{background:var(--ink);color:#C9D3D8;border-top:1px solid #222;font-size:.93rem;padding-block:48px calc(100px + env(safe-area-inset-bottom,0px))}
+.foot .wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:32px}
+.foot .logo{height:30px;width:auto}
+.foot b{display:block;color:var(--white);margin-bottom:10px}
+.foot li{margin-bottom:6px}.foot a{text-decoration:none}.foot a:hover{color:var(--white);text-decoration:underline}
+.legal{grid-column:1/-1;padding-top:22px;border-top:1px solid #222;color:#8796A0}
+.bar{display:none}
+
+@media (max-width:900px){
+  .nav ul,.nav .btn{display:none}
+  .hero{height:auto;background:var(--white)}
+  .hero-photo{position:relative;inset:auto;height:64vw;min-height:280px;clip-path:polygon(0 0,100% 0,100% calc(100% - 18vw),0 100%)}
+  .hero-slash,.hero-panel{display:none}
+  .hero-copy{padding-block:6px 44px;gap:18px}
+  .facts ul{grid-template-columns:1fr 1fr}
+  .facts li{padding:16px 14px 16px 0}.facts li+li{padding-left:14px}
+  .facts li:nth-child(3){padding-left:0;border-left:0}.facts li:nth-child(n+3){border-top:1px solid #2a2a2a}
+  .rides,.place,.builder,.boat,.quotes,.faq{grid-template-columns:minmax(0,1fr)}
+  .when{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .ride:nth-child(2){margin-top:16px}
+  .place:nth-of-type(even) .cut{order:0}
+  .steps{grid-template-columns:1fr 1fr}
+  .ticket{position:static}
+  .close::before{width:40%;right:-28%}
+  .foot .wrap{grid-template-columns:1fr 1fr}
+  .cut,.place .cut,.boat .cut{--c:32px}
+  .bar{display:flex;position:fixed;inset:auto 0 0 0;z-index:60;background:var(--ink);color:var(--white);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));align-items:center;justify-content:space-between;gap:12px;font-size:.9rem;font-weight:600}
+  .bar .btn{height:42px;padding:0 24px;margin-right:12px}
+}
+@media (max-width:480px){.steps{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="#top" aria-label="Ultimate Wake, back to top"><img src="assets/logo.png" alt="Ultimate Wake" width="182" height="34"></a>
+    <ul>
+      <li><a href="#activities">Activities</a></li>
+      <li><a href="#locations">Locations</a></li>
+      <li><a href="#prices">Prices</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="btn" href="#prices">Book now</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-photo"><img src="assets/img/uw-09.jpg" alt="Wakesurfer carving the wave with the sun behind and the Burj Khalifa on the horizon" fetchpriority="high"></div>
+  <div class="hero-slash" aria-hidden="true"></div>
+  <div class="hero-panel" aria-hidden="true"></div>
+  <div class="wrap hero-copy">
+    <p class="kicker">Dubai Harbour · Jumeirah 1</p>
+    <h1 class="display">Wakesurfing in Dubai</h1>
+    <p>Wakesurfing and wakeboarding with views of Dubai Marina, JBR, Dubai Eye and the Burj Khalifa. Up to 6 people, one price.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#prices">Book now</a>
+      <a class="link" href="#activities">See the activities</a>
+    </div>
+  </div>
+</section>
+
+<section class="facts" aria-label="At a glance">
+  <ul class="wrap">
+    <li><b>Best in class boats</b><span>Latest model Axis</span></li>
+    <li><b>6 AM to 6 PM</b><span>Opening hours</span></li>
+    <li><b>1 to 6 people</b><span>One price for the boat</span></li>
+    <li><b>Professional coaches</b><span>Wakesurf and wakeboard</span></li>
+  </ul>
+</section>
+
+<section class="band" id="activities">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="display">Dubai wakesurfing and wakeboarding</h2>
+      <p class="lede">Professional instructors on board fully equipped, latest model Axis boats. Choose one sport or try both in the same session.</p>
+    </div>
+    <div class="rides">
+      <article class="ride">
+        <div class="cut"><img src="assets/img/uw-24.jpg" alt="Smiling wakesurfer crouching on a purple board close behind the boat" loading="lazy"></div>
+        <h3 class="display">Wakesurfing</h3>
+        <p>Ride the wave the boat creates, starting on the rope and then letting go. Lower speeds and soft falls make it the easier sport for first-timers.</p>
+      </article>
+      <article class="ride">
+        <div class="cut"><img src="assets/img/uw-01.jpg" alt="Wakeboarder in silhouette holding the rope with Downtown Dubai behind" loading="lazy"></div>
+        <h3 class="display">Wakeboarding</h3>
+        <p>Strapped to the board and pulled by the rope, edging across the wake. An adrenaline rush and a great workout, with views of Dubai Marina or Jumeirah 1.</p>
+      </article>
+    </div>
+    <div class="compare">
+      <table>
+        <caption>Which one is for you?</caption>
+        <thead><tr><th></th><th>Wakesurfing</th><th>Wakeboarding</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">On the rope</th><td>To get up, then you let go</td><td>The whole ride</td></tr>
+          <tr><th scope="row">Boards</th><td>Surfboards sized to your height, weight and level</td><td>Wakeboards for all heights and sizes</td></tr>
+          <tr><th scope="row">Included</th><td colspan="2">Board, safety jacket, life jacket and helmet</td></tr>
+          <tr><th scope="row">Personal coach</th><td colspan="2">External coaches available on request, at an extra charge</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band places on-dark" id="locations">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="display">Two locations</h2>
+      <p class="lede">The same boat and crew at both. Pick the skyline you want behind you.</p>
+    </div>
+    <article class="place">
+      <div class="cut"><img src="assets/img/uw-23.jpg" alt="Wakesurfer riding in front of Ain Dubai at Dubai Harbour" loading="lazy" style="object-position:50% 30%"></div>
+      <div class="place-body">
+        <h3 class="display">Dubai Harbour</h3>
+        <p>Our flagship location, with views of Dubai Marina, JBR and Dubai Eye.</p>
+        <address>Berth B-D06, West Marina, Dubai Harbour<small>Free parking. Easy access from Dubai Marina, JBR, Palm Jumeirah and Sheikh Zayed Road.</small></address>
+        <a class="link" href="https://maps.app.goo.gl/6PMay3SKcR1YoMEB6" target="_blank" rel="noopener">Open in Google Maps</a>
+      </div>
+    </article>
+    <article class="place">
+      <div class="cut"><img src="assets/img/uw-03.jpg" alt="The Ultimate Wake boat at sunset with the Burj Khalifa on the skyline" loading="lazy"></div>
+      <div class="place-body">
+        <h3 class="display">Jumeirah 1</h3>
+        <p>A calm lagoon at the Fishing Harbour, with views of Downtown Dubai and the Burj Khalifa.</p>
+        <address>Berth 28, Jumeirah Fishing Harbour, Jumeirah 1<small>Free parking. Easy access from Downtown, Business Bay and Sheikh Zayed Road.</small></address>
+        <a class="link" href="https://maps.app.goo.gl/k5ep1Jfi62ssmK2j6" target="_blank" rel="noopener">Open in Google Maps</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="band build" id="prices">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="display">Prices and booking</h2>
+      <p class="lede">One booking covers up to 6 people at the same price. Allow about 30 minutes per person.</p>
+    </div>
+    <form class="builder" id="builder">
+      <div>
+        <fieldset><legend>Activity</legend><div class="chips">
+          <label><input type="radio" name="ride" value="Wakesurfing" checked><span>Wakesurfing</span></label>
+          <label><input type="radio" name="ride" value="Wakeboarding"><span>Wakeboarding</span></label>
+          <label><input type="radio" name="ride" value="Wakesurfing and wakeboarding"><span>Both</span></label>
+        </div></fieldset>
+        <fieldset><legend>Location</legend><div class="chips">
+          <label><input type="radio" name="place" value="Dubai Harbour" checked><span>Dubai Harbour</span></label>
+          <label><input type="radio" name="place" value="Jumeirah 1"><span>Jumeirah 1</span></label>
+        </div></fieldset>
+        <fieldset><legend>Date and start time</legend><div class="when">
+          <input type="date" id="a-date" name="date" aria-label="Date">
+          <select id="a-start" name="start" aria-label="Start time"></select>
+        </div></fieldset>
+        <fieldset><legend>Duration</legend><div class="chips">
+          <label><input type="radio" name="mins" value="30"><span>30 min</span></label>
+          <label><input type="radio" name="mins" value="60" checked><span>1 hour</span></label>
+          <label><input type="radio" name="mins" value="90"><span>1.5 hours</span></label>
+          <label><input type="radio" name="mins" value="120"><span>2 hours</span></label>
+          <label><input type="radio" name="mins" value="180"><span>3 hours</span></label>
+        </div></fieldset>
+        <div class="riders"><label class="lab" for="a-riders">People</label><output id="a-ridersOut" for="a-riders">2</output></div>
+        <input type="range" id="a-riders" name="riders" min="1" max="6" value="2">
+      </div>
+      <aside class="ticket" aria-live="polite">
+        <span class="rate" id="a-rate"></span>
+        <p class="price"><small>AED</small><span id="a-price"></span></p>
+        <p class="each" id="a-each"></p>
+        <ul id="a-summary"></ul>
+        <p class="note" id="a-note"></p>
+        <a class="btn" id="a-wa" target="_blank" rel="noopener">Book now on WhatsApp</a>
+        <p class="fine">Opens WhatsApp with your booking filled in. We confirm the slot there. Public holidays and special days are subject to alternative pricing.</p>
+      </aside>
+    </form>
+    <div class="rates">
+      <table>
+        <caption>Our pricing, per booking, in AED</caption>
+        <thead><tr><th>Duration</th><th>Non-peak</th><th>Peak</th><th>Non-peak per person, 6 people</th></tr></thead>
+        <tbody id="a-rows"></tbody>
+      </table>
+      <p class="hours"><span><b>Peak:</b> Mon to Fri 6 AM to 12 PM, Sat and Sun all day</span><span><b>Non-peak:</b> Mon to Fri 12 PM to 6 PM</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head"><h2 class="display">Book in 4 simple steps</h2></div>
+    <ol class="steps">
+      <li><b>Book online</b><p>Through the website, WhatsApp or Instagram.</p></li>
+      <li><b>Arrive 10 minutes early</b><p>Before your session time. Parking is free at both locations.</p></li>
+      <li><b>Choose your setup</b><p>Wakesurf or wakeboard. We fit your board, jacket and helmet.</p></li>
+      <li><b>Enjoy the Ultimate Wake experience</b><p>About 30 minutes per person on the water.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap boat">
+    <div class="boat-body">
+      <div class="head" style="margin-bottom:0"><h2 class="display">Best in class boats</h2></div>
+      <p>Our latest model Axis wake boats are set up to shape a clean wave for every level. A professional captain and coach are on board for every session.</p>
+      <ul class="ticks">
+        <li>Professional captains and coaches</li>
+        <li>Surfboards and wakeboards for all heights and sizes</li>
+        <li>Safety jackets, life jackets and helmets</li>
+        <li>Personal external coaches on request</li>
+      </ul>
+    </div>
+    <div class="cut"><img src="assets/img/uw-27.jpg" alt="Coach watching a wakesurfer from the back of the boat with Dubai Marina towers behind" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="band reviews">
+  <div class="wrap">
+    <div class="head"><h2 class="display">Testimonials</h2></div>
+    <div class="quotes">
+      <blockquote><h3>Could not recommend more</h3><p>Could not recommend the team at Ultimate Wake more. Friendly and courteous staff. Will return for sure.</p><footer>Leandro Martins</footer></blockquote>
+      <blockquote><h3>Amazing experience with great people</h3><p>It was my first time wakeboarding and the team supported me the whole way through.</p><footer>Jonathan Nelson</footer></blockquote>
+      <blockquote><h3>Incredible scenery</h3><p>Staff were super friendly and helped me to get up on my first session.</p><footer>Thomas</footer></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="gallery" style="padding-bottom:0">
+  <div class="wrap"><div class="head"><h2 class="display">Gallery</h2></div></div>
+  <div class="strip" tabindex="0" aria-label="Photos, scroll sideways">
+    <img src="assets/img/uw-06.jpg" alt="Wakesurfer backlit by the sun" loading="lazy">
+    <img src="assets/img/hero.jpg" alt="Rider throwing a shaka from the wave" loading="lazy">
+    <img src="assets/img/uw-26.jpg" alt="Rider smiling on a blue board in front of Marina towers" loading="lazy">
+    <img src="assets/img/uw-19.jpg" alt="Wakesurfer carving a glassy wave at dusk" loading="lazy">
+    <img src="assets/img/uw-13.jpg" alt="Rider waving while starting on the rope" loading="lazy">
+    <img src="assets/img/uw-17.jpg" alt="Wakesurfer on an orange board at dusk" loading="lazy">
+    <img src="assets/img/uw-15.jpg" alt="Rider standing relaxed on the wave" loading="lazy">
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap faq">
+    <div class="head"><h2 class="display">F.A.Q.</h2></div>
+    <div>
+      <details open><summary>How many people can come?</summary><p>Up to 6 people per booking, at the same price for 1 or 6.</p></details>
+      <details><summary>How long should we book?</summary><p>We recommend about 30 minutes per person. Two people suit 1 hour, four people suit 2 hours.</p></details>
+      <details><summary>What is included?</summary><p>Surfboards or wakeboards, safety jackets, life jackets and helmets, with a professional captain and coach on board.</p></details>
+      <details><summary>What if I need to cancel or reschedule?</summary><p>Cancellations more than 72 hours before your session are refunded in full. Inside 72 hours the session is charged in full. You can reschedule once, with at least 24 hours notice. If bad weather or the coastguard stops us, you are not charged.</p></details>
+      <details><summary>How do I pay?</summary><p>Visa and MasterCard, in AED. You receive a payment confirmation email within 24 hours.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band close" id="contact">
+  <div class="wrap">
+    <h2 class="display">Get in touch</h2>
+    <div class="close-row">
+      <a class="btn" href="https://wa.me/971522028011" target="_blank" rel="noopener">WhatsApp us</a>
+      <a href="tel:+971522028011">+971 52 202 8011</a>
+      <a href="mailto:info@ultimate-wake.com">info@ultimate-wake.com</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div><img class="logo" src="assets/logo-white.png" alt="Ultimate Wake" width="161" height="30"></div>
+    <div><b>Call or WhatsApp</b><ul><li>+971 52 202 8011</li><li>+971 58 588 2735</li><li>+971 58 588 9253 (management)</li></ul></div>
+    <div><b>Locations</b><ul><li>Berth B-D06, West Marina, Dubai Harbour</li><li>Berth 28, Jumeirah Fishing Harbour</li><li>Every day, 6 AM to 6 PM</li></ul></div>
+    <div><b>Follow</b><ul>
+      <li><a href="https://www.instagram.com/ultimatewake/" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://www.facebook.com/ultimatewakedubai/" target="_blank" rel="noopener">Facebook</a></li>
+      <li><a href="#faq">Refund and cancellation policy</a></li>
+    </ul></div>
+    <p class="legal">© 2026 Ultimate Wake Yacht &amp; Boat Rental LLC, Dubai, United Arab Emirates.</p>
+  </div>
+</footer>
+<div class="bar"><span id="a-bar"></span><a class="btn" href="#prices">Book now</a></div>
+
+<script src="assets/uw.js?v=2"></script>
+<script>
+const g = id => document.getElementById(id);
+UW.bind(g('builder'), {price: g('a-price'), each: g('a-each'), rate: g('a-rate'), summary: g('a-summary'), note: g('a-note'), wa: g('a-wa'), riders: g('a-ridersOut')});
+UW.rows(g('a-rows'));
+g('a-bar').textContent = `1 hour from AED ${UW.RATES.off[60]} per booking`;
+</script>
+</body>
+</html>

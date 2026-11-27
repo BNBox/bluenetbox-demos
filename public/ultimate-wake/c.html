@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ultimate Wake | Your boat, your crew, Dubai's skyline</title>
+<meta name="description" content="Private wakesurfing and wakeboarding boat in Dubai for up to 6 people. Coach, captain and all gear included. Dubai Harbour or Jumeirah 1, every day 6 AM to 6 PM.">
+<link rel="icon" href="assets/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+<style>
+/* Approach C, "Your crew": new positioning and copy. The boat is private, so the page sells the group, not the seat.
+   Same brand family (Archivo, ink + sky, 36deg slash), but condensed display caps and a planner as the hero. */
+:root{
+  --ink:#0A1014; --sky:#00AEFF; --sea:#003A4D; --foam:#E9F3F6; --white:#fff; --slate:#4A5A63; --line:#CFDDE3; --sun:#FFB547;
+  --kv:1.3764;
+  --wrap:1240px; --gut:clamp(16px,4vw,56px);
+  --f:Archivo,system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;font-family:var(--f);font-size:17px;line-height:1.55;color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,p,ul,ol,figure,blockquote{margin:0}
+ul,ol{padding:0;list-style:none}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-left:max(var(--gut),env(safe-area-inset-left,0px));padding-right:max(var(--gut),env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(72px,10vw,136px)}
+.display{font-stretch:68%;font-weight:900;font-style:italic;text-transform:uppercase;line-height:.88;letter-spacing:-.005em;text-wrap:balance}
+h2.display{font-size:clamp(2.8rem,7.4vw,6.4rem)}
+h3.display{font-size:clamp(1.8rem,3vw,2.6rem);line-height:.92}
+.lede{font-size:clamp(1.05rem,1.4vw,1.22rem);color:var(--slate);max-width:54ch}
+.head{display:grid;gap:18px;margin-bottom:clamp(36px,5vw,64px)}
+.hl{background:linear-gradient(transparent 62%,var(--sky) 62%,var(--sky) 92%,transparent 92%);padding-inline:.06em}
+
+.btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 40px;font-stretch:100%;font-style:italic;font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:1rem;text-decoration:none;color:var(--ink);white-space:nowrap}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--sky);transform:skewX(-36deg);transition:transform .18s}
+.btn:hover::before{transform:skewX(-36deg) scaleX(1.06)}
+.btn.ink{color:var(--white)}.btn.ink::before{background:var(--ink)}
+
+.nav{position:sticky;top:0;z-index:50;background:var(--white);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:30px;height:72px}
+.nav img{height:32px;width:auto}
+.nav ul{display:flex;gap:26px;margin-left:auto;font-weight:600;font-size:.94rem}
+.nav ul a{text-decoration:none}.nav ul a:hover{color:var(--sea);text-decoration:underline;text-decoration-color:var(--sky);text-decoration-thickness:3px;text-underline-offset:6px}
+.nav .btn{height:42px;padding:0 24px;font-size:.86rem}
+
+/* Hero: headline + the crew planner side by side; photo fills the right with the slash edge */
+.hero{position:relative;background:var(--foam);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(40px,6vw,80px)}
+.hero-copy{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;min-width:0}
+.hero h1{font-size:clamp(3rem,5.6vw,5.4rem)}
+.hero .sub{font-size:clamp(1.05rem,1.4vw,1.25rem);color:var(--slate);max-width:40ch}
+.hero-photo{position:relative;align-self:stretch;min-height:560px;--c:64px;clip-path:polygon(var(--c) 0,100% 0,100% calc(100% - var(--c)*var(--kv)),calc(100% - var(--c)) 100%,0 100%,0 calc(var(--c)*var(--kv)))}
+.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 30%}
+
+/* Planner */
+.planner{background:var(--white);border:2px solid var(--ink);padding:24px 24px 26px;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;max-width:560px}
+.planner legend,.planner .lab{font-weight:800;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px;padding:0;display:block}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.crew{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.crew label,.dur label{position:relative;cursor:pointer}
+.crew input,.dur input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.crew span{display:grid;place-items:center;height:52px;border:2px solid var(--line);font-stretch:68%;font-weight:900;font-style:italic;font-size:1.7rem}
+.dur{display:flex;flex-wrap:wrap;gap:8px}
+.dur span{display:block;padding:9px 14px;border:2px solid var(--line);font-weight:600;font-size:.92rem}
+.crew input:checked+span,.dur input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--white)}
+.crew input:focus-visible+span,.dur input:focus-visible+span{outline:3px solid var(--sky);outline-offset:2px}
+.when{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.when input,.when select{width:100%;height:48px;padding:0 12px;font:inherit;font-weight:600;border:2px solid var(--line);border-radius:0;background:var(--white);color:var(--ink)}
+.result{display:grid;grid-template-columns:1fr auto;gap:6px 18px;align-items:end;padding-top:16px;border-top:2px solid var(--ink)}
+.result .each{font-stretch:68%;font-weight:900;font-style:italic;font-size:clamp(2.6rem,5vw,3.6rem);line-height:.9}
+.result .each small{font-size:.4em;font-stretch:100%;margin-right:6px;color:var(--sea)}
+.result .per{font-weight:700;color:var(--slate);font-size:.92rem}
+.result .total{text-align:right;font-weight:700;font-size:.95rem}
+.result .total #c-rate{display:block;color:var(--slate);font-weight:600;font-size:.82rem}
+.planner .note{min-height:1.3em;font-size:.88rem;color:#9A5B00}
+.planner .btn{justify-self:start;margin-left:14px}
+
+/* Proof strip */
+.proof{background:var(--ink);color:var(--white)}
+.proof ul{display:flex;flex-wrap:wrap;gap:10px 42px;padding-block:20px;font-weight:600;font-size:.95rem}
+.proof li{display:flex;align-items:center;gap:12px}
+.proof li::before{content:"";width:14px;height:9px;background:var(--sky);transform:skewX(-36deg)}
+
+/* First session: a real sequence */
+.first{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(28px,5vw,80px);align-items:start}
+.first>*{min-width:0}
+.first .head{position:sticky;top:110px}
+.seq{display:grid;gap:0;counter-reset:s}
+.seq li{counter-increment:s;display:grid;grid-template-columns:auto 1fr;gap:6px 26px;padding:26px 0;border-top:2px solid var(--ink)}
+.seq li:last-child{border-bottom:2px solid var(--ink)}
+.seq li::before{content:counter(s);grid-row:span 2;font-stretch:68%;font-weight:900;font-style:italic;font-size:4rem;line-height:.8;color:var(--sky);min-width:1ch}
+.seq b{font-size:1.25rem}
+.seq p{color:var(--slate);max-width:52ch}
+.seq em{font-style:normal;font-weight:700;color:var(--sea)}
+
+/* Wakesurf or wakeboard */
+.pick{background:var(--foam)}
+.pick-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,40px)}
+.choice{background:var(--white);display:grid;grid-template-rows:auto 1fr;min-width:0}
+.choice figure{aspect-ratio:16/11;overflow:hidden}
+.choice img{width:100%;height:100%;object-fit:cover}
+.choice>div{padding:28px 28px 32px;display:grid;gap:14px;align-content:start}
+.choice ul{display:grid;gap:8px}
+.choice li{padding-left:28px;position:relative}
+.choice li::before{content:"";position:absolute;left:0;top:.55em;width:14px;height:9px;background:var(--sky);transform:skewX(-36deg)}
+.choice .tag{font-weight:800;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sea)}
+
+/* Skylines */
+.sky2{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.skyline{position:relative;min-height:clamp(460px,52vw,680px);display:grid;align-content:end;overflow:hidden;color:var(--white)}
+.skyline img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.skyline:hover img{transform:scale(1.04)}
+.skyline::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,20,28,0) 35%,rgba(0,20,28,.9) 100%)}
+.skyline>div{position:relative;z-index:1;padding:clamp(24px,4vw,48px);display:grid;gap:12px;justify-items:start}
+.skyline h3{font-size:clamp(2.4rem,5vw,4.4rem)}
+.views{display:flex;flex-wrap:wrap;gap:8px}
+.views span{border:1.5px solid rgba(255,255,255,.7);padding:4px 12px;font-weight:600;font-size:.88rem}
+.skyline address{font-style:normal;font-size:.95rem;color:#D3E1E6}
+.skyline a{font-weight:700;text-decoration:underline;text-decoration-color:var(--sky);text-decoration-thickness:3px;text-underline-offset:5px}
+
+/* Occasions */
+.occ{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2.4vw,28px)}
+.occ li{display:grid;gap:10px;align-content:start;padding-top:18px;border-top:2px solid var(--ink)}
+.occ b{font-stretch:68%;font-weight:900;font-style:italic;text-transform:uppercase;font-size:1.8rem;line-height:.95}
+.occ p{color:var(--slate);font-size:.97rem}
+.occ .size{font-weight:700;font-size:.88rem;color:var(--sea)}
+
+/* Crew and boat */
+.crewboat{background:var(--sea);color:var(--white)}
+.cb{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.cb>*{min-width:0}
+.cb figure{aspect-ratio:3/2;--c:56px;clip-path:polygon(var(--c) 0,100% 0,100% calc(100% - var(--c)*var(--kv)),calc(100% - var(--c)) 100%,0 100%,0 calc(var(--c)*var(--kv)))}
+.cb figure img{width:100%;height:100%;object-fit:cover}
+.cb .lede{color:#BFD6DE}
+.spec{display:grid;grid-template-columns:auto 1fr;gap:10px 22px;margin-top:8px;font-size:.98rem}
+.spec dt{font-weight:800;color:var(--sky)}
+.spec dd{margin:0;color:#E3EEF2}
+
+/* Reviews */
+.big-quote p{font-stretch:68%;font-weight:800;font-style:italic;font-size:clamp(2rem,4.8vw,4rem);line-height:1;text-transform:uppercase;max-width:20ch}
+.big-quote footer{margin-top:18px;font-weight:700;color:var(--slate)}
+.more-q{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,48px);margin-top:clamp(36px,5vw,56px)}
+.more-q blockquote{padding-top:18px;border-top:2px solid var(--ink);display:grid;gap:10px}
+.more-q p{font-size:1.1rem}
+.more-q footer{font-weight:700;color:var(--slate)}
+
+/* Prices */
+.prices{background:var(--foam)}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:560px;font-variant-numeric:tabular-nums;background:var(--white)}
+th,td{padding:16px 18px;text-align:left;border-bottom:1px solid var(--line)}
+thead th{background:var(--ink);color:var(--white);font-weight:700;font-size:.92rem}
+tbody th{font-weight:700}
+tbody td{font-weight:800}
+tbody td:last-child{color:var(--sea)}
+.tip{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px 28px;color:var(--slate);font-size:.92rem}
+.tip b{color:var(--ink)}
+
+/* FAQ */
+.faq{display:grid;grid-template-columns:1fr 1.6fr;gap:clamp(28px,5vw,72px)}
+.faq>div{min-width:0}
+details{border-bottom:2px solid var(--ink)}
+details:first-child{border-top:2px solid var(--ink)}
+summary{cursor:pointer;list-style:none;padding:20px 44px 20px 0;font-weight:700;font-size:1.1rem;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:6px;top:27px;width:18px;height:11px;background:var(--sky);transform:skewX(-36deg);transition:transform .2s}
+details[open] summary::after{transform:skewX(36deg)}
+details p{padding:0 0 22px;color:var(--slate);max-width:62ch}
+
+/* Close */
+.close{position:relative;overflow:hidden;background:var(--sky)}
+.close .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:end;position:relative}
+.close h2{font-size:clamp(3.2rem,10vw,8.4rem)}
+.close ul{display:grid;gap:10px;font-weight:700;font-size:1.1rem}
+.close li span{display:block;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+.close .btn{margin:28px 0 0 14px}
+.foot{background:var(--ink);color:#B9C7CE;padding-block:36px calc(96px + env(safe-area-inset-bottom,0px));font-size:.9rem}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+.foot img{height:26px;width:auto}
+.foot nav{display:flex;flex-wrap:wrap;gap:22px}.foot a{text-decoration:none}.foot a:hover{color:var(--white)}
+.bar{display:none}
+
+@media (max-width:980px){
+  .nav ul,.nav .btn{display:none}
+  .hero .wrap{grid-template-columns:minmax(0,1fr)}
+  .planner{max-width:none}
+  .when{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .hero-photo{order:-1;min-height:0;aspect-ratio:4/3;--c:32px}
+  .first,.pick-grid,.sky2,.cb,.faq,.close .wrap,.more-q{grid-template-columns:1fr}
+  .first .head{position:static}
+  .occ{grid-template-columns:1fr 1fr}
+  .bar{display:flex;position:fixed;inset:auto 0 0 0;z-index:60;background:var(--ink);color:var(--white);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));align-items:center;justify-content:space-between;gap:12px;font-size:.9rem;font-weight:600}
+  .bar .btn{height:42px;padding:0 24px;margin-right:12px}
+}
+@media (max-width:480px){.crew span{height:46px;font-size:1.4rem}.occ{grid-template-columns:1fr}.planner{padding:18px}.planner .btn{padding:0 18px;font-size:.88rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="#top" aria-label="Ultimate Wake, back to top"><img src="assets/logo.png" alt="Ultimate Wake" width="171" height="32"></a>
+    <ul>
+      <li><a href="#first">First time</a></li>
+      <li><a href="#skylines">Skylines</a></li>
+      <li><a href="#prices">Prices</a></li>
+      <li><a href="#faq">Questions</a></li>
+    </ul>
+    <a class="btn" href="#top">Plan your session</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <h1 class="display">Bring your crew. <span class="hl">Split the boat.</span></h1>
+      <p class="sub">A private wake boat for up to six of you, with a coach, a captain and every board you need. One price for the boat, however many come.</p>
+      <form class="planner" id="planner" aria-label="Plan your session">
+        <fieldset><legend>How many of you?</legend><div class="crew">
+          <label><input type="radio" name="riders" value="1"><span>1</span></label>
+          <label><input type="radio" name="riders" value="2"><span>2</span></label>
+          <label><input type="radio" name="riders" value="3"><span>3</span></label>
+          <label><input type="radio" name="riders" value="4" checked><span>4</span></label>
+          <label><input type="radio" name="riders" value="5"><span>5</span></label>
+          <label><input type="radio" name="riders" value="6"><span>6</span></label>
+        </div></fieldset>
+        <fieldset><legend>Time on the water</legend><div class="dur">
+          <label><input type="radio" name="mins" value="30"><span>30 min</span></label>
+          <label><input type="radio" name="mins" value="60"><span>1 hr</span></label>
+          <label><input type="radio" name="mins" value="90"><span>1.5 hr</span></label>
+          <label><input type="radio" name="mins" value="120" checked><span>2 hr</span></label>
+          <label><input type="radio" name="mins" value="180"><span>3 hr</span></label>
+        </div></fieldset>
+        <div class="when">
+          <input type="date" id="c-date" name="date" aria-label="Date">
+          <select id="c-start" name="start" aria-label="Start time"></select>
+        </div>
+        <div class="result" aria-live="polite">
+          <p class="each"><small>AED</small><span id="c-each"></span></p>
+          <p class="total"><span id="c-rate"></span>AED&nbsp;<span id="c-price"></span> for the boat</p>
+          <p class="per" id="c-per"></p>
+        </div>
+        <p class="note" id="c-note"></p>
+        <a class="btn ink" id="c-wa" target="_blank" rel="noopener">Hold this slot on WhatsApp</a>
+      </form>
+    </div>
+    <div class="hero-photo"><img src="assets/img/hero.jpg" alt="Rider laughing and throwing a shaka while wakesurfing" fetchpriority="high"></div>
+  </div>
+</section>
+
+<section class="proof" aria-label="What you get">
+  <ul class="wrap">
+    <li>Coach and captain on every session</li>
+    <li>All boards, vests and helmets</li>
+    <li>Two harbours, two skylines</li>
+    <li>Open every day, 6 AM to 6 PM</li>
+  </ul>
+</section>
+
+<section class="band" id="first">
+  <div class="wrap first">
+    <div class="head">
+      <h2 class="display">Never done it? Perfect.</h2>
+      <p class="lede">Beginners are welcome on every session. Here is how a first ride usually goes.</p>
+      <a class="btn" href="#top" style="justify-self:start;margin-left:14px">Plan a first session</a>
+    </div>
+    <ol class="seq">
+      <li><b>Get kitted out</b><p>Your coach picks a board for your height, weight and level, then fits your vest and helmet.</p></li>
+      <li><b>Start on the rope</b><p>You begin in the water holding the rope. The boat pulls you up slowly and your coach talks you through it.</p></li>
+      <li><b>Find the sweet spot</b><p>Move up and down the wave until it starts pushing you. Your coach shapes the wave to suit you.</p></li>
+      <li><b>Let go</b><p>Drop the rope and surf the wave with no rope at all. <em>Allow about 30 minutes each,</em> a little more on your first go.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band pick" id="ride">
+  <div class="wrap">
+    <div class="head"><h2 class="display">Surf it or board it?</h2><p class="lede">You don't have to decide now. Many crews try both in the same booking.</p></div>
+    <div class="pick-grid">
+      <article class="choice">
+        <figure><img src="assets/img/uw-24.jpg" alt="Smiling wakesurfer on a purple board" loading="lazy" style="object-position:50% 40%"></figure>
+        <div><span class="tag">Wakesurfing</span><h3 class="display">Slow, smooth, no rope</h3>
+          <ul><li>Easiest to pick up for first-timers</li><li>Lower speed and soft falls</li><li>Good if you surf or skate</li></ul></div>
+      </article>
+      <article class="choice">
+        <figure><img src="assets/img/uw-01.jpg" alt="Wakeboarder on the rope with Downtown Dubai behind" loading="lazy"></figure>
+        <div><span class="tag">Wakeboarding</span><h3 class="display">Faster, strapped in, air time</h3>
+          <ul><li>A full-body workout</li><li>Edge across the wake and jump</li><li>Good if you snowboard</li></ul></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="skylines" aria-label="Choose your skyline">
+  <div class="sky2">
+    <article class="skyline"><img src="assets/img/uw-23.jpg" alt="Rider in front of Ain Dubai" loading="lazy" style="object-position:50% 25%">
+      <div><h3 class="display">Dubai Harbour</h3><div class="views"><span>Dubai Marina</span><span>JBR</span><span>Ain Dubai</span></div>
+      <address>Berth B-D06, West Marina · free parking</address><a href="https://maps.app.goo.gl/6PMay3SKcR1YoMEB6" target="_blank" rel="noopener">Directions</a></div></article>
+    <article class="skyline"><img src="assets/img/uw-03.jpg" alt="The boat at sunset with the Burj Khalifa" loading="lazy">
+      <div><h3 class="display">Jumeirah 1</h3><div class="views"><span>Burj Khalifa</span><span>Downtown</span><span>Calm lagoon</span></div>
+      <address>Berth 28, Jumeirah Fishing Harbour · free parking</address><a href="https://maps.app.goo.gl/k5ep1Jfi62ssmK2j6" target="_blank" rel="noopener">Directions</a></div></article>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head"><h2 class="display">Good for</h2></div>
+    <ul class="occ">
+      <li><b>Birthdays</b><p>A private boat and a skyline, without paying per head.</p><span class="size">Up to 6 · 3 hours suits a full crew</span></li>
+      <li><b>Team outings</b><p>A morning on the water before the office or a weekend team day.</p><span class="size">Up to 6 per boat</span></li>
+      <li><b>Friends in town</b><p>Show visitors Dubai from the water, with the Burj or Ain Dubai behind them.</p><span class="size">2 to 4 · 1 to 2 hours</span></li>
+      <li><b>Getting better</b><p>Already riding? Ask for a personal external coach (extra charge).</p><span class="size">1 to 2 · 30 min to 1 hour</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band crewboat">
+  <div class="wrap cb">
+    <figure><img src="assets/img/uw-27.jpg" alt="Coach watching a rider from the back of the boat" loading="lazy"></figure>
+    <div class="head" style="margin:0">
+      <h2 class="display">Built for the wave</h2>
+      <p class="lede">Our latest model Axis boats shape the wave on either side, and the crew tunes it to each rider, small for first-timers and steeper for tricks.</p>
+      <dl class="spec">
+        <dt>Boats</dt><dd>Latest model Axis</dd>
+        <dt>Crew</dt><dd>Professional captain and coach</dd>
+        <dt>Gear</dt><dd>Surfboards, wakeboards, life jackets, helmets</dd>
+        <dt>Capacity</dt><dd>1 to 6 riders per booking</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <blockquote class="big-quote"><p>“It was my first time and the team supported me the whole way through.”</p><footer>Jonathan Nelson</footer></blockquote>
+    <div class="more-q">
+      <blockquote><p>“Staff were super friendly and helped me to get up on my first session. Incredible scenery.”</p><footer>Thomas</footer></blockquote>
+      <blockquote><p>“Could not recommend the team at Ultimate Wake more. Will return for sure.”</p><footer>Leandro Martins</footer></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="band prices" id="prices">
+  <div class="wrap">
+    <div class="head"><h2 class="display">One boat, one price</h2><p class="lede">Weekday afternoons are the best value. Every price covers the whole boat for up to 6 people.</p></div>
+    <div class="tbl"><table>
+      <thead><tr><th>Time</th><th>Weekday afternoon</th><th>Mornings and weekends</th><th>Each, 6 riders</th></tr></thead>
+      <tbody id="c-rows"></tbody>
+    </table></div>
+    <p class="tip"><span><b>Weekday afternoon:</b> Mon to Fri, 12 PM to 6 PM</span><span><b>Mornings and weekends:</b> Mon to Fri before 12 PM, Sat and Sun all day</span><span>Public holidays are priced separately.</span></p>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap faq">
+    <div class="head"><h2 class="display">Questions</h2></div>
+    <div>
+      <details open><summary>Do I need to be fit or experienced?</summary><p>No. The coach adjusts the wave and the speed to you, and beginners are welcome on every session.</p></details>
+      <details><summary>What should I bring?</summary><p>Swimwear, a towel and sunscreen. Boards, vests and helmets are on the boat.</p></details>
+      <details><summary>How long should we book?</summary><p>About 30 minutes per rider. The planner at the top picks this for you.</p></details>
+      <details><summary>What if the weather turns?</summary><p>If weather or the coastguard stops us, you are not charged. Cancel more than 72 hours ahead for a full refund, or move your session once with 24 hours notice.</p></details>
+      <details><summary>How do I pay?</summary><p>Visa or MasterCard, in AED. Your confirmation email arrives within 24 hours.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band close" id="contact">
+  <div class="wrap">
+    <div><h2 class="display">Gather the crew.</h2><a class="btn ink" href="https://wa.me/971522028011" target="_blank" rel="noopener">Message us on WhatsApp</a></div>
+    <ul>
+      <li><span>WhatsApp or call</span>+971 52 202 8011</li>
+      <li><span>Email</span>info@ultimate-wake.com</li>
+      <li><span>Instagram</span>@ultimatewake</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <img src="assets/logo-white.png" alt="Ultimate Wake" width="139" height="26">
+    <nav><a href="https://www.instagram.com/ultimatewake/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/ultimatewakedubai/" target="_blank" rel="noopener">Facebook</a><a href="#faq">Refund and cancellation policy</a></nav>
+    <span>© 2026 Ultimate Wake Yacht &amp; Boat Rental LLC</span>
+  </div>
+</footer>
+<div class="bar"><span id="c-bar"></span><a class="btn" href="#top">Plan</a></div>
+
+<script src="assets/uw.js?v=2"></script>
+<script>
+const g = id => document.getElementById(id);
+const f = g('planner');
+UW.bind(f, {price: g('c-price'), each: g('c-each'), rate: g('c-rate'), note: g('c-note'), wa: g('c-wa')}, {autoDuration: true});
+// "each" here is the headline number, so show the bare per-head figure.
+const per = () => { const n = +f.riders.value; g('c-each').textContent = Math.ceil(+g('c-price').textContent.replace(/,/g, '') / n); g('c-per').textContent = n > 1 ? `each, split ${n} ways` : 'the whole boat to yourself'; };
+f.addEventListener('input', per); per();
+UW.rows(g('c-rows'));
+g('c-bar').textContent = `Up to 6 riders, from AED ${UW.RATES.off[30]}`;
+</script>
+</body>
+</html>
