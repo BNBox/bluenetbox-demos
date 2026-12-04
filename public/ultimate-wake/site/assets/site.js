@@ -111,7 +111,7 @@ if (f) {
 
     if (start === null) {
       const lo = UW.quote(date, 780, mins), hi = UW.quote(date, 540, mins);
-      $('#b-rate').textContent = API ? 'Pick a start time' : lo.price === hi.price ? 'Peak rate (weekend)' : 'Afternoon to morning rate';
+      $('#b-rate').textContent = API ? 'Pick a start time' : lo.price === hi.price ? 'Peak rate (weekend)' : 'Non-peak to peak';
       $('#b-price').textContent = lo.price === hi.price ? UW.fmt(hi.price) : `${UW.fmt(lo.price)}–${UW.fmt(hi.price)}`;
       $('#b-each').textContent = 'Per boat, for up to 6 riders';
     } else {
