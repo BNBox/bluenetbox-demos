@@ -69,7 +69,8 @@ if (cardsEl) {
 // Booking widget
 const f = $('#booker');
 if (f) {
-  const API = document.documentElement.dataset.api || '';   // set at build time; empty = WhatsApp mode
+  const API = document.documentElement.dataset.api || '';   // set at build time; empty = hand off to the current booking page
+  const FALLBACK = f.dataset.fallback;
   const t = new Date(), tomorrow = new Date(t.getFullYear(), t.getMonth(), t.getDate() + 1);
   f.date.min = UW.iso(t); f.date.value = UW.iso(tomorrow);
   const q = new URLSearchParams(location.search);
@@ -83,11 +84,6 @@ if (f) {
   const label = n => { const el = f.querySelector(`[name=${n}]:checked`); return el ? el.dataset.label || el.value : ''; };
   let busy = false;
 
-  // WhatsApp mode: plain start-time list, every 30 min.
-  if (!API) {
-    slotsEl.innerHTML = '';
-    for (let m = UW.OPEN; m < UW.CLOSE; m += 30) slotsEl.insertAdjacentHTML('beforeend', `<label><input type="radio" name="start" value="${UW.hhmm(m)}"${m === 960 ? ' checked' : ''}><span>${UW.clock(m)}</span></label>`);
-  }
 
   async function loadSlots() {
     if (!API) return;
@@ -99,7 +95,7 @@ if (f) {
       slotsEl.innerHTML = slots.length ? slots.map(s => `<label><input type="radio" name="start" value="${s.start}"><span>${UW.clock(UW.mins(s.start))}</span></label>`).join('')
         : '<p class="empty">No boat is free for that length on this day. Try another day or a shorter session.</p>';
     } catch (e) {
-      slotsEl.innerHTML = `<p class="empty">We couldn't load live availability. <a class="link" href="${UW.wa('Hi Ultimate Wake! I would like to check availability for ' + val('date'))}">Ask us on WhatsApp</a>.</p>`;
+      slotsEl.innerHTML = `<p class="empty">We couldn't load live availability. <a class="link" href="${FALLBACK}">Book on our booking page</a>.</p>`;
     }
     render();
   }
@@ -115,7 +111,7 @@ if (f) {
 
     if (start === null) {
       const lo = UW.quote(date, 780, mins), hi = UW.quote(date, 540, mins);
-      $('#b-rate').textContent = 'Pick a start time';
+      $('#b-rate').textContent = API ? 'Pick a start time' : lo.price === hi.price ? 'Peak rate (weekend)' : 'Afternoon to morning rate';
       $('#b-price').textContent = lo.price === hi.price ? UW.fmt(hi.price) : `${UW.fmt(lo.price)}–${UW.fmt(hi.price)}`;
       $('#b-each').textContent = 'Per boat, for up to 6 riders';
     } else {
@@ -133,7 +129,7 @@ if (f) {
       go.textContent = start === null ? 'Choose a start time' : 'Continue to payment';
       go.disabled = start === null || busy;
     } else {
-      go.textContent = 'Book on WhatsApp';
+      go.textContent = 'Continue to booking';
       go.disabled = false;
     }
   }
@@ -148,11 +144,7 @@ if (f) {
     e.preventDefault();
     const start = f.querySelector('[name=start]:checked');
     const mins = f.querySelector('[name=mins]:checked').value;
-    if (!API) {
-      const text = `Hi Ultimate Wake! I'd like to book:\n${label('ride')}\n${label('place')}\n${val('date')} at ${start ? UW.clock(UW.mins(start.value)) : '?'}\n${UW.LABEL[mins]}, ${val('riders')} riders`;
-      location.href = UW.wa(text);
-      return;
-    }
+    if (!API) { location.href = FALLBACK; return; }   // ponytail: no deep link; Amelia's page has its own selectors
     if (!f.reportValidity() || !start) return;
     busy = true; render(); msg.textContent = 'Holding your slot…';
     try {
