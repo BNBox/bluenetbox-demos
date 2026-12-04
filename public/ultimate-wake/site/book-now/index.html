@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="/ultimate-wake/site/assets/site.css?v=3">
+<link rel="stylesheet" href="/ultimate-wake/site/assets/site.css?v=4">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -185,7 +185,7 @@
 <main id="main">
 <section class="plain-hero"><div class="wrap"><nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/ultimate-wake/site/">Home</a></li><li><span aria-current="page">Prices and booking</span></li></ol></nav><h1 class="display">Prices and booking</h1><p class=lede>Choose your session. Prices are per boat, for up to 6 riders.</p></div></section>
 <section class="band tight"><div class="wrap">
-<form class="booker" id="booker" novalidate>
+<form class="booker" id="booker" novalidate data-fallback="https://www.ultimate-wake.com/book-now/">
   <div>
     <fieldset><legend>Activity</legend><div class="chips"><label><input type="radio" name="ride" value="wakesurfing" data-label="Wakesurfing" checked><span>Wakesurfing</span></label><label><input type="radio" name="ride" value="wakeboarding" data-label="Wakeboarding"><span>Wakeboarding</span></label><label><input type="radio" name="ride" value="both" data-label="Both"><span>Both</span></label></div></fieldset>
     <fieldset><legend>Location</legend><div class="chips"><label><input type="radio" name="place" value="dubai-harbour" data-label="Dubai Harbour" checked><span>Dubai Harbour</span></label><label><input type="radio" name="place" value="jumeirah-1" data-label="Jumeirah 1"><span>Jumeirah 1</span></label></div></fieldset>
@@ -193,7 +193,7 @@
     <input type="range" id="b-ridersIn" name="riders" min="1" max="6" value="2" style="margin-bottom:26px">
     <fieldset><legend>Session length</legend><div class="chips"><label><input type="radio" name="mins" value="30" data-label="30 minutes"><span>30 minutes</span></label><label><input type="radio" name="mins" value="60" data-label="1 hour" checked><span>1 hour</span></label><label><input type="radio" name="mins" value="90" data-label="1.5 hours"><span>1.5 hours</span></label><label><input type="radio" name="mins" value="120" data-label="2 hours"><span>2 hours</span></label><label><input type="radio" name="mins" value="180" data-label="3 hours"><span>3 hours</span></label></div></fieldset>
     <div class="field"><label for="b-date">Date</label><input type="date" id="b-date" name="date" required></div>
-    <fieldset><legend>Start time</legend><div class="chips slots" id="slots"></div></fieldset>
+    <fieldset id="b-times" hidden><legend>Start time</legend><div class="chips slots" id="slots"></div></fieldset>
     <div class="step2" id="b-details" hidden>
       <div class="two"><div class="field"><label for="b-name">Full name</label><input type="text" id="b-name" name="name" autocomplete="name" required></div>
       <div class="field"><label for="b-phone">Mobile (WhatsApp)</label><input type="tel" id="b-phone" name="phone" autocomplete="tel" required></div></div>
@@ -208,7 +208,7 @@
     <ul id="b-summary"></ul>
     <p class="msg" id="b-msg"></p>
     <button class="btn" id="b-go" type="submit">Book now</button>
-    <p class="fine">Opens WhatsApp with your session filled in. We confirm the slot and send a payment link. Cancel more than 72 hours ahead for a full refund. <a href="/ultimate-wake/site/refund-cancellation-policy/">Policy</a></p>
+    <p class="fine">Continues to our booking page, where you pick a free time and pay by card. Cancel more than 72 hours ahead for a full refund. <a href="/ultimate-wake/site/refund-cancellation-policy/">Policy</a></p>
   </aside>
 </form></div></section>
 <section class="band flush-top"><div class="wrap"><div class="head"><h2 class="display">Full price list</h2></div><div class="tbl"><table><caption>Prices in AED per boat, for up to 6 riders. Public holidays and special days are priced separately.</caption><thead><tr><th scope="col">Session</th><th scope="col">Non-peak<br>Mon to Fri, 12 PM to 6 PM</th><th scope="col">Peak<br>Mon to Fri mornings, Sat and Sun</th><th scope="col">Suits up to</th></tr></thead>
@@ -235,6 +235,6 @@
   <p class="legal"><span>© 2026 Ultimate Wake Yacht &amp; Boat Rental LLC, Dubai, United Arab Emirates</span><span>Website by GoUnike</span></p>
 </div></footer>
 
-<script src="/ultimate-wake/site/assets/site.js?v=3" defer></script>
+<script src="/ultimate-wake/site/assets/site.js?v=4" defer></script>
 </body>
 </html>
