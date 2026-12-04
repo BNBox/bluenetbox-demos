@@ -307,20 +307,47 @@ input[type=range]{width:100%;accent-color:var(--accent);height:32px}
   .bar{display:flex;position:fixed;inset:auto 0 0 0;z-index:60;background:var(--bg);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));align-items:center;justify-content:space-between;gap:12px;font-size:.9rem;font-weight:600}
   .bar .btn{height:42px;padding:0 22px;margin-right:12px}
   .foot{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+  /* Keep the hero buttons clear of the sticky bar */
+  .hero .wrap{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+  .cards>:last-child:nth-child(odd){grid-column:span 2}
+  /* Tap targets: text links get a finger-sized hit area */
+  .crumbs{align-items:center}
+  .foot a,.crumbs a,.link,.panel p a,.cta li a,.nav .logo{display:inline-block;padding-block:10px}
+  .cta ul{gap:4px}
+  .foot ul,.social,.pol{gap:0 24px}
+  .foot .wrap{gap:14px}.legal{padding-top:12px;gap:0 24px}
+  input[type=range]{height:44px}
 }
 @media (max-width:520px){
   .steps{grid-template-columns:minmax(0,1fr)}
   .steps li,.steps li+li{padding:20px 0;border-left:0}
   .steps li+li{border-top:1px solid var(--line)}
-  .highlights{grid-template-columns:minmax(0,1fr)}
+  .highlights li{padding:20px 16px}
+  .highlights b{font-size:1.02rem;overflow-wrap:anywhere}
+  .highlights span{font-size:.88rem}
   .two{grid-template-columns:minmax(0,1fr)}
-  .facts{grid-template-columns:minmax(0,1fr);gap:2px 0}
-  .facts dd{margin-bottom:10px}
+  .facts{gap:8px 18px}
   .phero h1{font-size:clamp(1.4rem,7.8vw,2.4rem)}
   h2.display,.split h2,.split h3{font-size:clamp(1.3rem,7.6vw,1.9rem)}
   .hero p.display{font-size:min(3.2rem,13.5vw)!important}
   .plain-hero h1{font-size:clamp(1.4rem,7.6vw,2.2rem)}
   .hero>img{object-position:30% 60%}
+  .band{padding-block:48px}
+  .band.tight{padding-block:32px}
+  .head{margin-bottom:24px}
+  .plain-hero{padding-top:108px}
+  .phero .wrap{padding-top:104px}
+  .steps li,.steps li+li{padding:16px 0}
+  /* Buttons: full width and stacked, inset so the slashed ends stay inside the gutter */
+  .btns{gap:12px}
+  .btns>.btn{width:calc(100% - 40px);margin-inline:20px;padding:0;font-size:.92rem}
+  .ticket{padding-inline:20px}
+  .ticket .btn{padding:0;font-size:.84rem}
+  /* Home hero: the two short buttons share one row */
+  .hero .btns{flex-wrap:nowrap;gap:10px;padding-inline:20px;width:100%}
+  .hero .btns>.btn{flex:1;width:auto;margin-inline:0;padding:0;font-size:.86rem}
+  .switch{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .switch button{padding:10px 8px;font-size:.88rem;line-height:1.25}
 }
-@media (max-width:359px){html{font-size:13.5px}.btn{padding-inline:20px}}
+@media (max-width:359px){html{font-size:13.5px}.btn{padding-inline:20px}.hero .btns{gap:6px}.hero .btns>.btn{font-size:.8rem}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
