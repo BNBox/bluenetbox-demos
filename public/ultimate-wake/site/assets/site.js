@@ -42,6 +42,17 @@ if (nav && !nav.classList.contains('always')) {
   const solid = () => nav.classList.toggle('solid', scrollY > 40);
   addEventListener('scroll', solid, {passive: true}); solid();
 }
+// Header slides away while scrolling down and returns on scroll up (CSS only moves it when motion is welcome).
+if (nav) {
+  let last = scrollY;
+  addEventListener('scroll', () => {
+    const y = scrollY;
+    if (Math.abs(y - last) < 8) return;
+    nav.classList.toggle('away', y > last && y > 320 && !$('.menu[open]', nav));
+    last = y;
+  }, {passive: true});
+}
+const MOTION = matchMedia('(prefers-reduced-motion: no-preference)');
 
 // Rate tables
 $$('[data-rates]').forEach(tb => {
@@ -61,8 +72,10 @@ if (cardsEl) {
     }).join('');
     $('#sw-off').setAttribute('aria-pressed', !peak); $('#sw-peak').setAttribute('aria-pressed', peak);
   };
-  $('#sw-off').onclick = () => { peak = false; draw(); };
-  $('#sw-peak').onclick = () => { peak = true; draw(); };
+  // New prices drop in one card after another
+  const swap = p => { peak = p; draw(); if (MOTION.matches) [...cardsEl.children].forEach((c, i) => c.animate([{opacity: 0, translate: '0 18px'}, {opacity: 1, translate: '0 0'}], {duration: 450, delay: i * 55, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards'})); };
+  $('#sw-off').onclick = () => swap(false);
+  $('#sw-peak').onclick = () => swap(true);
   draw();
 }
 
